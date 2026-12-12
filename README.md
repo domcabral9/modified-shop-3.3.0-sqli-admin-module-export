@@ -4,7 +4,7 @@
 
 <a href="https://github.com/carlosalbertotuma/RedScan_Research_Team"><img src="https://img.shields.io/badge/RedScan-Research%20Team-B22222?style=for-the-badge" alt="RedScan Research Team"></a>
 <img src="https://img.shields.io/badge/CWE--89-SQL%20Injection-orange?style=for-the-badge" alt="CWE-89 SQL Injection">
-<img src="https://img.shields.io/badge/Severity-High%20(preliminary)-red?style=for-the-badge" alt="Severity High (preliminary)">
+<img src="https://img.shields.io/badge/Severity-Medium%20(CVSS%204.7)-yellow?style=for-the-badge" alt="Severity Medium (CVSS 4.7)">
 
 </div>
 
@@ -18,10 +18,10 @@ via the client-controlled key of the `configuration[]` array.
 | **VulDB** | [VDB-456820](https://vuldb.com/vuln/456820) |
 | **Vendor** | modified ([modified-shop.org](https://www.modified-shop.org/)) |
 | **Product** | modified eCommerce Shopsoftware, open-source PHP e-commerce platform ([modified-shop/modified-shop](https://github.com/modified-shop/modified-shop)) |
-| **Affected version** | 3.3.0 (r16825); fixed in 3.3.1 |
+| **Affected version** | 3.3.0 (r16825); fixed in 3.3.1. VulDB lists 3.0 to 3.3.0 as affected |
 | **Component** | `admin/module_export.php`, `save` action (`configuration[]` array key) |
 | **CWE** | CWE-89: Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection') |
-| **Suggested severity** | High (preliminary, CVSS to be confirmed: see section 8) |
+| **Severity** | Medium: CVSS 3.1 base score 4.7 assigned by VulDB (see section 8) |
 | **Status** | Fixed in release 3.3.1 (2026-12-08), which includes commit [`0337f941`](https://github.com/modified-shop/modified-shop/commit/0337f941). Published by VulDB as VDB-456820, CVE-2026-150471 assigned |
 | **Publication date** | 2026-11-12 |
 | **Last updated** | 2026-12-12 |
@@ -36,8 +36,8 @@ via the client-controlled key of the `configuration[]` array.
 - **Endpoint:** `admin/module_export.php` (`save` action)
 - **Functional parameter:** the **key** of the `configuration[]` array sent via POST (e.g. `configuration[MODULE_PRODUCTS_EXPORT_FILE]`)
 - **Vulnerability type:** Blind time-based SQL Injection
-- **CWE:** CWE-89
-- **Suggested severity:** High (preliminary)
+- **CWE:** CWE-89; VulDB also lists CWE-74 and CWE-707
+- **Severity:** Medium (VulDB CVSS 3.1 base score 4.7)
 - **Analysis method:** Static source-code analysis and dynamic validation in a lab
 - **Dynamic validation:** Performed on 2026-11-11, with a calibrated time-based channel and confirmed read of DBMS metadata (section 7)
 - **Researcher:** Dom Cabral ([domcabral9](https://github.com/domcabral9)), *RedScan Research Team*
@@ -207,7 +207,7 @@ Dynamic validation (section 7) confirmed the injection through a blind time-base
 
 **Result:** SQL Injection identified by static analysis and **confirmed by dynamic validation**.
 
-**Suggested classification:** High (preliminary), given direct DBMS reads, and subject to the final CVSS calculation (section 8). The administrative-privilege requirement is reflected in the vector (`PR:H`).
+**Classification:** Medium according to VulDB (CVSS 3.1 base score 4.7, section 8). The researcher's preliminary estimate was High, given direct DBMS reads. The administrative-privilege requirement is reflected in the vector (`PR:H`).
 
 ---
 
@@ -345,20 +345,32 @@ Through the oracle, the following DBMS metadata was read:
 
 ## 8. Classification
 
-- **Suggested severity:** High (preliminary)
+- **Severity:** Medium (VulDB classifies it as "problematic")
 
 ### CVSS
 
-- **CVSS:** {VECTOR_AND_SCORE to be confirmed}
-- **Preliminary estimate (aligned with the team's official advisory):** `CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H` (7.2, High). `A:H` reflects that writing to the `configuration` table can break the application (observed in the lab). The final calculation will be confirmed with the RedScan Research Team.
+Official scores assigned by VulDB (CNA) for CVE-2026-150471:
+
+- **CVSS 3.1:** `CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:L/I:L/A:L` (base 4.7, Medium); temporal `E:P/RL:O/RC:C` (4.2)
+- **CVSS 2.0:** `AV:N/AC:L/Au:M/C:P/I:P/A:P` (base 5.8); temporal `E:POC/RL:OF/RC:C` (4.5)
+- **Researcher's preliminary estimate (superseded, aligned with the team's official advisory):** `CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H` (7.2, High). `A:H` reflects that writing to the `configuration` table can break the application (observed in the lab). VulDB rated confidentiality, integrity and availability impacts as Low, which lowers the score.
 
 ### CWE
 
 - **CWE-89:** Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection')
+- **CWE-74:** Improper Neutralization of Special Elements in Output Used by a Downstream Component ('Injection'), listed by VulDB
+- **CWE-707:** Improper Neutralization, listed by VulDB
 
 ### CAPEC
 
 - **CAPEC-66:** SQL Injection
+- **CAPEC-10:** Buffer Overflow via Environment Variables, listed by VulDB
+- **CAPEC-108:** Command Line Execution through SQL Injection, listed by VulDB
+- **CAPEC-250:** XML Injection, listed by VulDB
+
+### ATT&CK
+
+- **T1505:** Server Software Component (assigned by VulDB)
 
 ---
 
@@ -469,6 +481,7 @@ Through the oracle, the following DBMS metadata was read:
 | 1.5 | 2026-11-13 | Vendor (modified) and product (modified eCommerce Shopsoftware) stated separately in the summary, identification and vendor communication sections, matching the VulDB submission; official lowercase spelling of the product name |
 | 1.6 | 2026-11-18 | Credits: Smith Braz listed by handle (5MITH) |
 | 1.7 | 2026-12-12 | CVE-2026-150471 and VulDB entry VDB-456820 added; fix confirmed in release 3.3.1; status, timeline, mitigation, vendor communication and references updated |
+| 1.8 | 2026-12-12 | Severity, CVSS, CWE, CAPEC and ATT&CK aligned with the official VulDB classification; researcher's preliminary CVSS kept as superseded estimate |
 
 ---
 
