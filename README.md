@@ -40,7 +40,7 @@ via the client-controlled key of the `configuration[]` array.
 - **Severity:** Medium (VulDB CVSS 3.1 base score 4.7)
 - **Analysis method:** Static source-code analysis and dynamic validation in a lab
 - **Dynamic validation:** Performed on 2026-11-11, with a calibrated time-based channel and confirmed read of DBMS metadata (section 7)
-- **Researcher:** AndrÃ© LuÃ­s Cabral da Silva ([domcabral9](https://github.com/domcabral9)), *RedScan Research Team*
+- **Researcher:** André Luís Cabral da Silva ([domcabral9](https://github.com/domcabral9)), *RedScan Research Team*
 
 ---
 
@@ -437,7 +437,7 @@ Official scores assigned by VulDB (CNA) for CVE-2026-150471:
 |:---:|:---:|
 | 🏅 **Lead Researcher** | Carlos Tuma ([bl4dsc4n](https://github.com/carlosalbertotuma)) |
 | 🏅 **Lead Researcher** | Smith Braz ([5MITH](https://github.com/smithbraz)) |
-| **Researcher** (dynamic validation and report) | AndrÃ© LuÃ­s Cabral da Silva ([domcabral9](https://github.com/domcabral9)) |
+| **Researcher** (dynamic validation and report) | André Luís Cabral da Silva ([domcabral9](https://github.com/domcabral9)) |
 
 **Honors**
 
