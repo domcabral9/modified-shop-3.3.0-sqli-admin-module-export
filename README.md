@@ -14,16 +14,17 @@ via the client-controlled key of the `configuration[]` array.
 
 | | |
 |---|---|
-| **CVE** | {CVE-YYYY-NNNNN} |
+| **CVE** | [CVE-2026-150471](https://www.cve.org/CVERecord?id=CVE-2026-150471) |
+| **VulDB** | [VDB-456820](https://vuldb.com/vuln/456820) |
 | **Vendor** | modified ([modified-shop.org](https://www.modified-shop.org/)) |
 | **Product** | modified eCommerce Shopsoftware, open-source PHP e-commerce platform ([modified-shop/modified-shop](https://github.com/modified-shop/modified-shop)) |
-| **Affected version** | 3.3.0 (r16825) |
+| **Affected version** | 3.3.0 (r16825); fixed in 3.3.1 |
 | **Component** | `admin/module_export.php`, `save` action (`configuration[]` array key) |
 | **CWE** | CWE-89: Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection') |
 | **Suggested severity** | High (preliminary, CVSS to be confirmed: see section 8) |
-| **Status** | Fixed in the `main` branch (commit [`0337f941`](https://github.com/modified-shop/modified-shop/commit/0337f941), 2026-10-07), not yet in a release; v3.3.0 remains affected. CVE requested via VulDB |
-| **Publication date** | {YYYY-MM-DD} |
-| **Last updated** | {YYYY-MM-DD} |
+| **Status** | Fixed in release 3.3.1 (2026-12-08), which includes commit [`0337f941`](https://github.com/modified-shop/modified-shop/commit/0337f941). Published by VulDB as VDB-456820, CVE-2026-150471 assigned |
+| **Publication date** | 2026-11-12 |
+| **Last updated** | 2026-12-12 |
 
 ---
 
@@ -363,7 +364,7 @@ Through the oracle, the following DBMS metadata was read:
 
 ## 9. Mitigation
 
-The vendor fixed the issue in the `main` branch with commit `0337f941` (#3438, 2026-10-07), which escapes the key with `xtc_db_input()` in `admin/module_export.php` and `admin/modules.php`. No release includes it yet (latest release: v3.3.0, 2026-06-25). Until a release ships the fix:
+**Update to modified eCommerce Shopsoftware 3.3.1 (2026-12-08) or later.** It includes commit `0337f941` (#3438, 2026-10-07), which escapes the key with `xtc_db_input()` in `admin/module_export.php` and `admin/modules.php`. If updating is not possible right away:
 
 - Apply the change from commit `0337f941` to the installation, or update from the `main` branch.
 - Restrict access to the export modules to fully trusted administrators only.
@@ -390,10 +391,11 @@ The vendor fixed the issue in the `main` branch with commit `0337f941` (#3438, 2
 | 2026-11-11 | Vulnerability identified by static analysis (RedScan Research Team) |
 | 2026-11-11 | Dynamic validation performed in a lab |
 | 2026-11-12 | Vendor notified by email (info@modified-shop.org, per the vendor security policy) |
-| {YYYY-MM-DD} | Receipt acknowledged |
 | 2026-11-12 | CVE requested via VulDB (submission #1093812) |
-| {YYYY-MM-DD} | Fix included in an official release |
-| {YYYY-MM-DD} | Advisory published |
+| 2026-11-12 | Advisory published on GitHub |
+| 2026-12-08 | Fix included in the official release 3.3.1 |
+| 2026-12-11 | Accepted by VulDB as VDB-456820; CVE-2026-150471 assigned |
+| {YYYY-MM-DD} | Receipt acknowledged |
 
 ---
 
@@ -403,9 +405,9 @@ The vendor fixed the issue in the `main` branch with commit `0337f941` (#3438, 2
 - **Product:** modified eCommerce Shopsoftware
 - **Channel used:** email to info@modified-shop.org, as required by the vendor security policy (https://github.com/modified-shop/modified-shop/security/policy)
 - **First notification date:** 2026-11-12
-- **Response status:** Awaiting response
-- **Vendor position:** {SUMMARY}
-- **Fixed version:** fixed in `main` (commit `0337f941`); {FIXED_RELEASE}
+- **Response status:** No response as of 2026-12-12
+- **Vendor position:** Not available (no response). The vendor had already fixed the issue in `main` before the report and shipped the fix in 3.3.1
+- **Fixed version:** 3.3.1 (2026-12-08), commit `0337f941`
 
 ---
 
@@ -445,11 +447,13 @@ The vendor fixed the issue in the `main` branch with commit `0337f941` (#3438, 2
 - https://cwe.mitre.org/data/definitions/89.html
 - https://capec.mitre.org/data/definitions/66.html
 - https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html
-- {CVE_RECORD_URL}
-- {NVD_URL}
+- https://www.cve.org/CVERecord?id=CVE-2026-150471 (CVE record)
+- https://nvd.nist.gov/vuln/detail/CVE-2026-150471 (NVD)
+- https://www.cvedetails.com/cve/CVE-2026-150471/ (CVE Details)
 - https://github.com/modified-shop/modified-shop/commit/0337f941 (vendor fix in `main`)
 - https://vuldb.com/submit/1093812 (VulDB submission)
-- {VULDB_ENTRY_URL}
+- https://vuldb.com/vuln/456820 (VulDB entry VDB-456820)
+- https://github.com/modified-shop/modified-shop/releases/tag/v3.3.1 (fixed release)
 
 ---
 
@@ -464,6 +468,7 @@ The vendor fixed the issue in the `main` branch with commit `0337f941` (#3438, 2
 | 1.4 | 2026-11-12 | Status updated: fixed in `main` by commit `0337f941`, not yet released; VulDB submission referenced; vendor notified by email |
 | 1.5 | 2026-11-13 | Vendor (modified) and product (modified eCommerce Shopsoftware) stated separately in the summary, identification and vendor communication sections, matching the VulDB submission; official lowercase spelling of the product name |
 | 1.6 | 2026-11-18 | Credits: Smith Braz listed by handle (5MITH) |
+| 1.7 | 2026-12-12 | CVE-2026-150471 and VulDB entry VDB-456820 added; fix confirmed in release 3.3.1; status, timeline, mitigation, vendor communication and references updated |
 
 ---
 
