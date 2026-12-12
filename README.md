@@ -40,7 +40,7 @@ via the client-controlled key of the `configuration[]` array.
 - **Severity:** Medium (VulDB CVSS 3.1 base score 4.7)
 - **Analysis method:** Static source-code analysis and dynamic validation in a lab
 - **Dynamic validation:** Performed on 2026-11-11, with a calibrated time-based channel and confirmed read of DBMS metadata (section 7)
-- **Researcher:** Dom Cabral ([domcabral9](https://github.com/domcabral9)), *RedScan Research Team*
+- **Researcher:** AndrÃ© LuÃ­s Cabral da Silva ([domcabral9](https://github.com/domcabral9)), *RedScan Research Team*
 
 ---
 
@@ -437,7 +437,7 @@ Official scores assigned by VulDB (CNA) for CVE-2026-150471:
 |:---:|:---:|
 | 🏅 **Lead Researcher** | Carlos Tuma ([bl4dsc4n](https://github.com/carlosalbertotuma)) |
 | 🏅 **Lead Researcher** | Smith Braz ([5MITH](https://github.com/smithbraz)) |
-| **Researcher** (dynamic validation and report) | Dom Cabral ([domcabral9](https://github.com/domcabral9)) |
+| **Researcher** (dynamic validation and report) | AndrÃ© LuÃ­s Cabral da Silva ([domcabral9](https://github.com/domcabral9)) |
 
 **Honors**
 
@@ -482,6 +482,7 @@ Official scores assigned by VulDB (CNA) for CVE-2026-150471:
 | 1.6 | 2026-11-18 | Credits: Smith Braz listed by handle (5MITH) |
 | 1.7 | 2026-12-12 | CVE-2026-150471 and VulDB entry VDB-456820 added; fix confirmed in release 3.3.1; status, timeline, mitigation, vendor communication and references updated |
 | 1.8 | 2026-12-12 | Severity, CVSS, CWE, CAPEC and ATT&CK aligned with the official VulDB classification; researcher's preliminary CVSS kept as superseded estimate |
+| 1.9 | 2026-12-12 | Researcher credited by full name, matching the VulDB entry |
 
 ---
 
